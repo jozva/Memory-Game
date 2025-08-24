@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+	<style type="text/css">
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		.div{
+			height: 440px;
+			width: 440px;
+			border: 1px solid transparent;
+			opacity: 0.9;
+			margin: auto;
+    		margin-top: 10%;
+		}
+		.dv{
+			height: 100.5px;
+			width: 100.5px;
+			border: 1px solid transparent;
+			float: left;
+			background-size: 100% 100%;
+			border-radius: 10px;
+			margin: 2px 2px 2px 2px;
+			 
+		}
+		.button{
+			height: 50px;
+			width: 200px;
+			margin-left: 26%;
+			margin-top: 10px;
+			border-radius: 10px 0px 10px 0px;
+			color: red;
+			outline: none;
+			font-size: 25px;
+			background-image: linear-gradient(to left,#d3d6b8,#f2d293,#f1f78a,#f9d793,#f9d793,#d3d6b8);
+			border: none;
+		}
+		.btnDiv{
+			height: 440px;
+			width: 440px;
+			border: 1px solid transparent;
+			margin: auto;
+		}
+	</style>
+</head>
+<body onload="game()" style="background-image: url(https://cdn.pixabay.com/photo/2017/02/13/21/57/lake-2063957__340.jpg); background-size: 100vw 100vh; background-repeat: no-repeat;">
+<div class="div"></div>
+<div class="btnDiv">
+	<button class="button" onclick="reset()">Restart</button>
+
+</div>
+<script type="text/javascript">
+
+		   var image=["url(./images/51QsquBv8DL._SX425_.jpg)",
+           "url(./images/51QsquBv8DL._SX425_.jpg)",
+           "url(./images/51SLlh1nW5L.jpg)",
+           "url(./images/51SLlh1nW5L.jpg)",
+           "url(./images/ecd41b31d4263e8f459874a3c7617b06.jpg",
+           "url(./images/ecd41b31d4263e8f459874a3c7617b06.jpg",
+           "url(./images/images_.jpeg)",
+           "url(./images/images_.jpeg)",
+           "url(./images/images.jpeg)",
+           "url(./images/images.jpeg)",
+           "url(./images/imagescute.jpeg)",
+           "url(./images/imagescute.jpeg)",
+           "url(./images/istock000027567957medium.webp)",
+           "url(./images/istock000027567957medium.webp)",
+           "url(./images/small-cute-babies-hd-wallpapers-charming-face-original-imaf2ggnxfxkgzcf.webp)",
+           "url(./images/small-cute-babies-hd-wallpapers-charming-face-original-imaf2ggnxfxkgzcf.webp)"];
+
+var emp,temp=0;
+var img=[];
+var empty=[];
+var list=[];
+var are=[];
+var l=0;
+var mark=0;
+var p=document.getElementsByClassName('div')[0];
+var empty1=[];
+function game() {
+	
+	for (var i=0;empty.length<16;i++){
+		var emp=Math.floor(Math.random()*16);
+		if (!empty1.includes(emp)) { 
+               empty.push(image[emp]);
+               empty1.push(emp);
+               var d=document.createElement("div");
+               d.id=temp;  
+               temp++;
+               d.classList.add("dv");
+               d.style.backgroundImage = image[emp];
+               img.push(image[emp]);
+               d.setAttribute("onclick","play(this.id)");
+               p.appendChild(d);
+           }
+           }
+           setTimeout(showcolor,0);
+}
+function showcolor() {
+	for (var i = 0; i < image.length; i++) {
+	var color=document.getElementsByClassName("dv")[i];
+	color.style.backgroundImage="linear-gradient(to top,#d3d6b8,#f2d293,#f1f78a)";
+	}
+}
+function play(x) {
+	l++;
+    if (l===1 || l === 2) {
+    	var h=document.getElementById(x);
+    	list.push(x);
+    	h.style.backgroundImage=empty[x];
+    	are.push(empty[x].toString());
+    }
+    if(l===2){
+    	 setTimeout(end,1000);
+    }
+   
+}
+function end() {
+	if (are[0]==are[1]&&list[0]!==list[1]) {
+		for (var i = 0; i < list.length; i++) {
+			document.getElementById(list[i]).style.visibility="hidden";
+		}
+		mark++;
+		are=[];
+		list=[];
+		l =0
+		if (mark==8) {
+			alert("You are win");
+		}
+	}
+	else {
+		for (var i = 0; i < list.length; i++) {
+			document.getElementById(list[i]).style.backgroundImage="linear-gradient(to top,#d3d6b8,#f2d293,#f1f78a)";
+		}
+		l=0;
+		are=[];
+		list=[];
+	}
+}
+function reset() {
+	window.location.reload();
+}
+</script>
+</body>
+</html>
